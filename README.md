@@ -1,6 +1,6 @@
 # ATM Management System
 
-A modern, browser-based ATM interface simulation built with vanilla HTML, CSS, and JavaScript. This application runs entirely in the browser using `localStorage` for data persistence.
+A robust, full-stack ATM interface simulation built with Node.js, Express, and SQLite. This application provides a secure and persistent banking experience with real-world features like transaction tracking and PDF statement generation.
 
 ## Features
 
@@ -33,8 +33,10 @@ To run the project with a local web server (recommended for development):
     ```bash
     npm install
     ```
+    This will install all required packages listed in `package.json` (express, sqlite3, ejs, bcrypt, etc.).
 
-2.  **Start Local Server**:
+3.  **Start the Server**:
+    Run the application using Node.js:
     ```bash
     npm start
     ```
