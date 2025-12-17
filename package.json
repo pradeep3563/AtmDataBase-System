@@ -1,0 +1,30 @@
+{
+  "name": "atm_system",
+  "version": "1.0.0",
+  "description": "A modern, browser-based ATM interface simulation built with vanilla HTML, CSS, and JavaScript. This application runs entirely in the browser using `localStorage` for data persistence.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pradeep3563/AtmDataBase-System.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/pradeep3563/AtmDataBase-System/issues"
+  },
+  "homepage": "https://github.com/pradeep3563/AtmDataBase-System#readme",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "express-session": "^1.18.2",
+    "multer": "^2.0.2",
+    "pdfkit": "^0.17.2",
+    "sqlite3": "^5.1.7"
+  }
+}

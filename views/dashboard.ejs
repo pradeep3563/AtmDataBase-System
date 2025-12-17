@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div>
+                    <h3>Hello, <%= user.name %></h3>
+                    <p>Account: <%= user.account_number %></p>
+                </div>
+            </div>
+            <a href="/logout"><button class="logout-btn" style="width: auto; padding: 5px 15px;">Logout</button></a>
+        </div>
+
+        <div class="balance-display">
+            Current Balance: $<%= user.balance.toFixed(2) %>
+        </div>
+
+        <% if (message) { %>
+            <div class="error" style="text-align: center;"><%= message %></div>
+        <% } %>
+
+        <div class="actions">
+            <div class="action-card">
+                <h4>Deposit</h4>
+                <form action="/atm/deposit" method="POST">
+                    <input type="number" name="amount" step="0.01" placeholder="Amount" required min="1">
+                    <button type="submit">Deposit</button>
+                </form>
+            </div>
+            <div class="action-card">
+                <h4>Withdraw</h4>
+                <form action="/atm/withdraw" method="POST">
+                    <input type="number" name="amount" step="0.01" placeholder="Amount" required min="1">
+                    <button type="submit">Withdraw</button>
+                </form>
+            </div>
+            <div class="action-card">
+                <h4>Transfer</h4>
+                <form action="/atm/transfer" method="POST">
+                    <input type="text" name="account_number" placeholder="Recipient Account No" required>
+                    <input type="number" name="amount" step="0.01" placeholder="Amount" required min="1">
+                    <button type="submit">Transfer</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="transaction-list">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>Recent Transactions</h3>
+                <a href="/atm/statement"><button style="width: auto; background-color: #28a745;">Download PDF Statement</button></a>
+            </div>
+            <% if (transactions.length > 0) { %>
+                <% transactions.forEach(function(t) { %>
+                    <div class="transaction-item">
+                        <strong><%= t.type %></strong>: $<%= t.amount.toFixed(2) %> 
+                        <span style="color: gray; font-size: 0.9em;">(<%= t.date %>)</span>
+                        <% if (t.related_account) { %>
+                            <br><small>Related Account: <%= t.related_account %></small>
+                        <% } %>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <p>No transactions yet.</p>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

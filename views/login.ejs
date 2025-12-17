@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Decorative Image -->
+        <img src="/images/atm.jpeg" alt="ATM Logo" style="width: 150px; margin-bottom: 20px;">
+        
+        <h2>Welcome to ATM</h2>
+        <% if (error) { %>
+            <div class="error"><%= error %></div>
+        <% } %>
+        <form action="/login" method="POST">
+            <input type="text" name="account_number" placeholder="Account Number" required>
+            <input type="password" name="pin" placeholder="PIN" required maxlength="4">
+            <button type="submit">Login</button>
+        </form>
+        <p>New user? <a href="/register">Register here</a></p>
+    </div>
+</body>
+</html>
